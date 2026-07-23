@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crave - Premium Food Delivery</title>
+    <meta name="description" content="Discover and order from the best restaurants around you with Crave.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css?v=1.1">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i data-lucide="utensils" class="logo-icon"></i>
+                <span>Crave.</span>
+            </div>
+            
+            <div class="search-bar">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" placeholder="Search for restaurants, cuisine, or a dish..." id="searchInput">
+            </div>
+
+            <div class="nav-actions">
+                <button class="nav-btn icon-btn" id="bellBtn">
+                    <i data-lucide="bell"></i>
+                </button>
+                <button class="nav-btn cart-btn" id="cartBtn" style="display: flex; align-items: center; gap: 8px; padding: 8px 16px;">
+                    <i data-lucide="shopping-bag"></i>
+                    <span style="font-weight: 700;">Cart</span>
+                    <span class="cart-badge" id="cartBadge" style="position: relative; top: 0; right: 0;">0</span>
+                </button>
+                <button class="nav-btn profile-btn" id="profileBtn">
+                    <img src="https://ui-avatars.com/api/?name=User&background=FF4B2B&color=fff" alt="User Profile">
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>It's not just Food, It's an <span>Experience.</span></h1>
+                <p>Order your favorite meals from top restaurants and get them delivered to your door in minutes.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="document.getElementById('restaurantsGrid').scrollIntoView({behavior: 'smooth'})">Order Now</button>
+                    <button class="btn btn-secondary" onclick="openTrackingModal()">Track Order</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <!-- Abstract food presentation -->
+                <div class="food-circle food-1"></div>
+                <div class="food-circle food-2"></div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="categories-section">
+            <div class="section-header">
+                <h2>Explore Categories</h2>
+                <button class="btn-text" onclick="showToast('All categories are currently displayed.', 'list')">View All <i data-lucide="arrow-right"></i></button>
+            </div>
+            <div class="categories-grid" id="categoriesGrid">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+        <!-- Popular Restaurants -->
+        <section class="restaurants-section">
+            <div class="section-header">
+                <h2>Popular Near You</h2>
+                <div class="filter-chips">
+                    <button class="chip active">All</button>
+                    <button class="chip">Top Rated</button>
+                    <button class="chip">Fast Delivery</button>
+                </div>
+            </div>
+            <div class="restaurants-grid" id="restaurantsGrid">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Sidebar Overlay -->
+    <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-sidebar" id="cartSidebar">
+            <div class="cart-header">
+                <h2>Your Order</h2>
+                <button class="icon-btn close-cart" id="closeCartBtn">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- Injected via JS -->
+                <div class="empty-cart-msg">Your cart is empty</div>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total-row">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal">₹0</span>
+                </div>
+                <div class="cart-total-row">
+                    <span>Delivery Fee</span>
+                    <span id="cartDelivery">₹0</span>
+                </div>
+                <div class="cart-total-row final-total">
+                    <span>Total</span>
+                    <span id="cartTotal">₹0</span>
+                </div>
+                <button class="btn btn-primary btn-block checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tracking Modal -->
+    <div class="modal-overlay" id="trackingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Track Your Order</h2>
+                <button class="icon-btn" onclick="document.getElementById('trackingModal').classList.remove('active')">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="tracking-map">
+                    <i data-lucide="map-pin" class="map-icon"></i>
+                    <p>Driver is 5 mins away...</p>
+                </div>
+                <div class="tracking-timeline">
+                    <div class="timeline-step completed">
+                        <div class="step-icon"><i data-lucide="check"></i></div>
+                        <div class="step-text">Order Confirmed</div>
+                    </div>
+                    <div class="timeline-step completed">
+                        <div class="step-icon"><i data-lucide="chef-hat"></i></div>
+                        <div class="step-text">Preparing Food</div>
+                    </div>
+                    <div class="timeline-step active">
+                        <div class="step-icon"><i data-lucide="bike"></i></div>
+                        <div class="step-text">On the Way</div>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="step-icon"><i data-lucide="home"></i></div>
+                        <div class="step-text">Delivered</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js?v=1.1"></script>
+</body>
+</html>
